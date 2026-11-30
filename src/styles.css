@@ -36,7 +36,7 @@ html {scroll-padding-top:var(--header-height);}
 @media(max-width:760px) {:root {--header-height:80px;}.site-header {height:var(--header-height);padding-inline:6%;}.header-cta {height:38px;font-size:9px;}.mobile-nav {top:100%;}}
 
 /* Real application presentation: retain the existing palette and controls. */
-.product-hero { height:auto;min-height:0;max-height:none;color:var(--foreground);background:var(--warm);padding:46px 6% 0;text-align:center; }
+.product-hero { height:auto;min-height:0;max-height:none;color:var(--foreground);background:var(--warm) url('/mente-viva-hero-bg.webp') center / cover no-repeat;padding:46px 6% 0;text-align:center; }
 .product-hero::after {display:none;}
 .product-hero-copy {position:relative;z-index:2;max-width:880px;margin:auto;}
 .product-hero .eyebrow {color:var(--primary);font-size:10px;}
@@ -86,7 +86,7 @@ html {scroll-padding-top:var(--header-height);}
 @media(max-width:1050px) {.desktop-nav {gap:17px;}.real-app-story {gap:35px;}.story-step h3 {font-size:33px;}.benefit-item h3 {font-size:22px;}}
 @media(max-width:760px) {
  .site-header {display:grid;grid-template-columns:minmax(0,1fr) auto;}.site-header>.brand {min-width:0;}.brand-tag {letter-spacing:0;}
- .product-hero {padding:30px 6% 0;height:auto;min-height:0;max-height:none;}
+ .product-hero {padding:30px 6% 0;height:auto;min-height:0;max-height:none;background-size:100% auto;background-position:center top;background-repeat:no-repeat;}
  .product-hero .eyebrow {font-size:8px;letter-spacing:1px;}
  .product-hero h1 {font-size:36px;line-height:1.16;margin:19px auto 16px;}
  .product-hero-copy>p {font-size:13px;line-height:1.65;max-width:420px;}
