@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1794503248714,
+      "tag": "0000_create_demo_requests",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794503518614,
+      "tag": "0001_restrict_demo_rate_limit_trigger",
+      "breakpoints": true
+    }
+  ]
+}

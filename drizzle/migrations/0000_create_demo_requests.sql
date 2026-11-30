@@ -1,0 +1,8 @@
+CREATE TABLE public.demo_requests (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text NOT NULL CHECK (length(name) BETWEEN 2 AND 120), email text NOT NULL CHECK (length(email) BETWEEN 5 AND 254 AND email LIKE '%@%.%'), residence text NOT NULL CHECK (length(residence) BETWEEN 2 AND 180), residents integer NOT NULL CHECK (residents BETWEEN 1 AND 100000), plan text CHECK (plan IN ('Starter','Professional','Enterprise')), created_at timestamptz NOT NULL DEFAULT now());
+GRANT INSERT ON public.demo_requests TO anon, authenticated;
+GRANT ALL ON public.demo_requests TO service_role;
+ALTER TABLE public.demo_requests ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Visitors submit demo requests only" ON public.demo_requests FOR INSERT TO anon, authenticated WITH CHECK (created_at = now());
+CREATE INDEX demo_requests_email_created ON public.demo_requests (email, created_at);
+CREATE FUNCTION public.limit_demo_requests() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$ BEGIN PERFORM pg_advisory_xact_lock(hashtext(lower(NEW.email))); IF EXISTS (SELECT 1 FROM public.demo_requests WHERE lower(email) = lower(NEW.email) AND created_at > now() - interval '5 minutes') THEN RAISE EXCEPTION 'Please wait before submitting another request'; END IF; RETURN NEW; END; $$;
+CREATE TRIGGER limit_demo_requests BEFORE INSERT ON public.demo_requests FOR EACH ROW EXECUTE FUNCTION public.limit_demo_requests();
