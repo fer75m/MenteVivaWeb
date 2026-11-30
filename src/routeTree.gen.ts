@@ -59,6 +59,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contratacion': {
+      id: '/contratacion'
+      path: '/contratacion'
+      fullPath: '/contratacion'
+      preLoaderRoute: typeof ContractRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
