@@ -271,3 +271,102 @@ html {scroll-padding-top:var(--header-height);}
     grid-template-columns:minmax(0,1fr);
   }
 }
+
+
+/* Compact four-column pricing cards: keep the feature selector close to limits. */
+@media (min-width:1051px) {
+  .pricing-section {
+    padding-inline:48px;
+  }
+  .pricing-section > .section-inner,
+  .pricing-section .section-inner {
+    width:100%;
+    max-width:none;
+    min-width:0;
+  }
+  .pricing-grid {
+    width:100%;
+    min-width:0;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:12px;
+    align-items:stretch;
+  }
+  .price-plan,
+  .price-plan.popular {
+    min-width:0;
+    min-height:0;
+    height:100%;
+    padding:20px 19px 18px;
+  }
+  .price-plan:not(.popular)::before {
+    content:"";
+    display:block;
+    height:11px;
+    flex:0 0 11px;
+  }
+  .price-plan h3 {
+    font-size:22px;
+    margin:8px 0 15px;
+  }
+  .price-number {
+    font-size:clamp(35px,2.65vw,42px);
+  }
+  .plan-limits {
+    margin-top:17px;
+  }
+  .resident-limit,
+  .employee-limit {
+    font-size:13px;
+    line-height:1.5;
+  }
+  .employee-limit {
+    margin-top:5px;
+  }
+  .price-plan>.plan-features-trigger {
+    margin-top:17px;
+    padding:0 0 17px;
+    min-height:24px;
+    font-size:12px;
+  }
+  .price-plan>button {
+    margin-top:auto;
+    height:47px;
+    font-size:12px;
+  }
+}
+@media (min-width:761px) and (max-width:1050px) {
+  .pricing-section .section-inner {
+    width:100%;
+    max-width:none;
+    min-width:0;
+  }
+  .pricing-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;
+  }
+  .price-plan,
+  .price-plan.popular {
+    min-height:0;
+    padding:22px 20px 20px;
+  }
+  .price-plan>.plan-features-trigger {
+    margin-top:17px;
+    padding-bottom:17px;
+  }
+  .price-plan>button {
+    margin-top:auto;
+  }
+}
+@media (max-width:760px) {
+  .pricing-section .section-inner {
+    width:100%;
+    max-width:none;
+  }
+  .price-plan>.plan-features-trigger {
+    margin-top:17px;
+    padding-bottom:17px;
+  }
+  .price-plan>button {
+    margin-top:0;
+  }
+}
