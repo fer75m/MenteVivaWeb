@@ -198,3 +198,36 @@ html {scroll-padding-top:calc(var(--header-height) + 18px);}
  .login-link svg {width:18px;height:18px;}
  .header-cta {padding-inline:8px;font-size:8px;}
 }
+
+/* One shared feature panel below the plan cards; opening it never changes card height. */
+.plan-features-trigger {
+ width:100%;min-height:24px;margin-top:auto;padding:0 0 24px;
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ border:0;background:transparent;color:var(--primary);cursor:pointer;
+ text-align:left;font:500 13px/1.4 var(--font-body);
+}
+.plan-features-trigger svg {width:16px;height:16px;flex-shrink:0;}
+.plan-features-trigger:focus-visible {outline:2px solid var(--primary);outline-offset:4px;border-radius:3px;}
+.plan-features-panel {margin:34px 0 0;padding:0;background:transparent;border:0;animation:features-appear .22s ease-out;}
+.plan-features-panel h3 {font-family:var(--font-display);font-size:27px;line-height:1.3;font-weight:400;color:var(--primary);margin:0 0 25px;}
+.plan-features-panel ul {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:42px;row-gap:18px;list-style:none;padding:0;margin:0;}
+.plan-features-panel li {display:flex;align-items:flex-start;gap:11px;min-width:0;font-size:13px;line-height:1.6;color:var(--foreground);}
+.plan-features-panel li svg {width:16px;height:18px;flex:0 0 16px;color:var(--primary);stroke-width:2;}
+@keyframes features-appear {from {opacity:0;transform:translateY(7px);}to {opacity:1;transform:translateY(0);}}
+@media(max-width:1050px) {
+ .plan-features-trigger {font-size:12px;}
+ .plan-features-panel ul {column-gap:25px;}
+}
+@media(max-width:760px) {
+ .plan-features-trigger {font-size:12px;padding-bottom:19px;}
+ .plan-features-panel {margin-top:28px;}
+ .plan-features-panel h3 {font-size:24px;margin-bottom:20px;}
+ .plan-features-panel ul {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;row-gap:16px;}
+ .plan-features-panel li {font-size:12px;gap:8px;}
+}
+@media(max-width:420px) {
+ .plan-features-panel ul {grid-template-columns:minmax(0,1fr);}
+}
+@media(prefers-reduced-motion:reduce) {
+ .plan-features-panel {animation:none;}
+}
