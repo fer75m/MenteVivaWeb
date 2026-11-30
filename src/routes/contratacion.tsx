@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, ChevronRight, LockKeyhole } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { plans, priceFor } from '@/lib/plans';
@@ -53,7 +53,8 @@ function ContractPage() {
 
   useEffect(() => {
     if (!ready) return;
-    localStorage.setItem('mente-viva-contract-draft', JSON.stringify({ step, selectedPlan, billing, form }));
+    const { password: _password, ...safeForm } = form;
+    localStorage.setItem('mente-viva-contract-draft', JSON.stringify({ step, selectedPlan, billing, form: safeForm }));
   }, [ready, step, selectedPlan, billing, form]);
 
   const plan = plans.find(p => p.name === selectedPlan) ?? plans[2];
