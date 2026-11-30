@@ -53,7 +53,7 @@ function ContractPage() {
 
   useEffect(() => {
     if (!ready) return;
-    const { password: _password, ...safeForm } = form;
+    const safeForm = { ...form, password: '' };
     localStorage.setItem('mente-viva-contract-draft', JSON.stringify({ step, selectedPlan, billing, form: safeForm }));
   }, [ready, step, selectedPlan, billing, form]);
 
