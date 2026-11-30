@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
-import { ArrowDownRight, ArrowUpRight, Brain, Check, ChevronRight, Flower2, Heart, Menu, Users, X } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Brain, Check, ChevronRight, Heart, Menu, Users, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { HeroDevices, RealAppStory } from '@/components/mente-viva/real-app-preview';
@@ -27,7 +27,7 @@ const benefits = [
   { icon: Heart, title: 'Bienestar y hábitos activos.', text: 'Movimiento y ejercicios para dar espacio al bienestar de cada día.', image: movement.url, alt: 'Dos personas mayores realizan estiramientos juntos' },
   { icon: Users, title: 'Aprender, disfrutar y conectar.', text: 'Lecturas, entretenimiento y momentos para compartir en familia.', image: connection.url, alt: 'Una mujer mayor comparte una conversación con una mujer joven' },
 ];
-function Brand() { return <a href="#inicio" className="brand" aria-label="MENTE VIVA, inicio"><Flower2/><span><span className="brand-name">mente viva</span><span className="brand-tag">CUIDAR LA MENTE. VIVIR LA VIDA.</span></span></a>; }
+function Brand() { return <a href="#inicio" className="brand" aria-label="MENTE VIVA, inicio"><img src="/mente-viva-logo.webp" alt="" /><span><span className="brand-name">mente viva</span><span className="brand-tag">CUIDAR LA MENTE. VIVIR LA VIDA.</span></span></a>; }
 function Index() {
   const [menu, setMenu] = useState(false);
   const [annual, setAnnual] = useState(false);
@@ -44,7 +44,7 @@ function Index() {
     return () => { observer.disconnect(); root?.classList.remove('motion-ready'); };
   }, []);
   return <>
-    <header className="site-header" id="inicio"><Brand/><nav className="desktop-nav" aria-label="Navegación principal"><a href="#descubre">La aplicación</a><a href="#beneficios">Beneficios</a><a href="#residencias">Para residencias</a><a href="#precios">Precios</a></nav><div className="header-actions"><Button variant="hero" className="header-cta" onClick={() => openDemo()}>Solicitar demostración <ArrowUpRight/></Button><Button variant="ghost" size="icon" className="mobile-menu-button" aria-label={menu ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</Button></div>{menu && <nav className="mobile-nav" aria-label="Navegación móvil">{[['descubre','La aplicación'],['beneficios','Beneficios'],['residencias','Para residencias'],['precios','Precios']].map(([id,label]) => <a key={id} href={`#${id}`} onClick={() => setMenu(false)}>{label}</a>)}</nav>}</header>
+    <header className="site-header" id="inicio"><Brand/><nav className="desktop-nav" aria-label="Navegación principal"><a href="#descubre">La aplicación</a><a href="#beneficios">Beneficios</a><a href="#precios">Precios</a></nav><div className="header-actions"><Button variant="hero" className="header-cta" onClick={() => openDemo()}>Solicitar información <ArrowUpRight/></Button><Button variant="ghost" size="icon" className="mobile-menu-button" aria-label={menu ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</Button></div>{menu && <nav className="mobile-nav" aria-label="Navegación móvil">{[['descubre','La aplicación'],['beneficios','Beneficios'],['precios','Precios']].map(([id,label]) => <a key={id} href={`#${id}`} onClick={() => setMenu(false)}>{label}</a>)}</nav>}</header>
     <main>
       <section className="hero product-hero" aria-label="MENTE VIVA"><div className="product-hero-copy"><span className="eyebrow">MENTE VIVA · LA APLICACIÓN PARA PERSONAS MAYORES</span><h1>Una mente activa.<br/><em>Una vida llena de posibilidades.</em></h1><p>La aplicación para que las personas mayores sigan jugando, leyendo, aprendiendo y disfrutando de cada día.</p><div className="product-hero-actions"><Button variant="hero" size="premium" asChild><a href="#descubre">Descubrir la aplicación <ArrowUpRight/></a></Button><Button variant="outline" size="premium" asChild><a href="#residencias">Para residencias <ChevronRight/></a></Button></div><Button variant="link" className="hero-demo-link" onClick={() => openDemo()}>Solicitar demostración <ArrowUpRight/></Button></div><HeroDevices/></section>
       <section className="section discover real-discover" id="descubre"><div className="section-inner"><div className="section-heading reveal"><span className="eyebrow">CONOCE LA APLICACIÓN</span><h2>Tu día. Tu ritmo.<br/><span>Muchas formas de disfrutar.</span></h2></div><RealAppStory/></div></section>
