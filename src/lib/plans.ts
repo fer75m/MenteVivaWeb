@@ -11,8 +11,8 @@ export const planFeatures = [
   'Estadísticas e informes',
 ] as const;
 export const plans = [
-  { name: 'Starter', monthly: 149, annual: 1490, residents: 40, employees: 5, features: planFeatures },
-  { name: 'Professional', monthly: 299, annual: 2990, residents: 120, employees: 20, features: planFeatures },
-  { name: 'Enterprise', monthly: 499, annual: 4990, residents: 250, employees: Infinity, features: planFeatures },
+  { name: 'Esencial', monthly: 99, annual: 990, residents: 40, employees: 5, features: planFeatures },
+  { name: 'Bienestar', monthly: 199, annual: 1990, residents: 120, employees: 20, features: planFeatures },
+  { name: 'Premium', monthly: 349, annual: 3490, residents: 250, employees: Infinity, features: planFeatures },
 ] as const;
 export const priceFor = (plan: typeof plans[number], annual: boolean) => annual ? plan.annual : plan.monthly;
