@@ -192,3 +192,9 @@ html {scroll-padding-top:calc(var(--header-height) + 18px);}
  .plan-features summary {font-size:11px;}
  .price-plan>button {font-size:11px;}
 }
+
+@media(max-width:380px) {
+ .login-link {font-size:0;gap:0;}
+ .login-link svg {width:18px;height:18px;}
+ .header-cta {padding-inline:8px;font-size:8px;}
+}
