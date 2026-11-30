@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { BookOpen, Brain, Heart, House } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import home from '@/assets/app-home.png.asset.json';
-import games from '@/assets/app-games.png.asset.json';
 import reading from '@/assets/app-reading.png.asset.json';
 import movement from '@/assets/app-movement.png.asset.json';
 
+const home = '/app-home.webp';
+const games = '/app-games.webp';
+
 const features = [
-  { name: 'Inicio', icon: House, title: 'Tu día empieza aquí.', text: 'Tu espacio para descubrir la rutina de hoy y disfrutar de música y radio.', image: home.url, alt: 'Pantalla real de Inicio de MENTE VIVA con la pestaña Inicio seleccionada' },
-  { name: 'Juegos', icon: Brain, title: 'Un reto para cada día.', text: 'Memoria, atención y lógica. Bingo, sudoku y sopa de letras para seguir jugando a tu ritmo.', image: games.url, alt: 'Pantalla real de Juegos de MENTE VIVA con bingo, sudoku y sopa de letras' },
+  { name: 'Inicio', icon: House, title: 'Tu día empieza aquí.', text: 'Tu espacio para descubrir la rutina de hoy y disfrutar de música y radio.', image: home, alt: 'Pantalla real de Inicio de MENTE VIVA con la pestaña Inicio seleccionada' },
+  { name: 'Juegos', icon: Brain, title: 'Un reto para cada día.', text: 'Memoria, atención y lógica. Bingo, sudoku y sopa de letras para seguir jugando a tu ritmo.', image: games, alt: 'Pantalla real de Juegos de MENTE VIVA con bingo, sudoku y sopa de letras' },
   { name: 'Leer', icon: BookOpen, title: 'Siempre hay otra historia.', text: 'Historias, poesía y libros. Un espacio para alimentar la curiosidad y disfrutar de la lectura.', image: reading.url, alt: 'Pantalla real de Leer de MENTE VIVA con historias, recuerdos y poesía' },
   { name: 'Actívate', icon: Heart, title: 'Cuerpo y ánimo en marcha.', text: 'Ejercicios físicos y movimiento. Estiramientos y actividades para cultivar hábitos activos.', image: movement.url, alt: 'Pantalla real de Actívate de MENTE VIVA con ejercicios y estiramientos' },
 ];
@@ -18,7 +19,7 @@ export function DeviceFrame({ image, alt, tablet = false, eager = false }: { ima
 }
 
 export function HeroDevices() {
-  return <div className="hero-devices"><DeviceFrame image={games.url} alt="MENTE VIVA: pantalla real de Juegos en un iPad" tablet eager /><DeviceFrame image={home.url} alt="MENTE VIVA: pantalla real de Inicio en un iPhone" eager /></div>;
+  return <div className="hero-devices"><DeviceFrame image={games} alt="MENTE VIVA: pantalla real de Juegos en un iPad" tablet eager /><DeviceFrame image={home} alt="MENTE VIVA: pantalla real de Inicio en un iPhone" eager /></div>;
 }
 
 export function RealAppStory() {
