@@ -14,7 +14,7 @@ import connection from '@/assets/senior-connection.jpg.asset.json';
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
     { title: 'MENTE VIVA · Una mente activa. Una vida llena de posibilidades.' },
-    { name: 'description', content: 'MENTE VIVA, la aplicación para personas mayores: juegos, lectura, movimiento y ocio. Planes para residencias y asociaciones desde 149 $ al mes.' },
+    { name: 'description', content: 'MENTE VIVA, la aplicación para personas mayores: juegos, lectura, movimiento y ocio. Planes para residencias y asociaciones desde 99 € al mes.' },
     { property: 'og:title', content: 'MENTE VIVA · Cuidar la mente es cuidar la vida' },
     { property: 'og:description', content: 'Una plataforma para seguir aprendiendo, mantenerse activo y compartir momentos. Descubre MENTE VIVA para tu residencia.' },
     { property: 'og:type', content: 'website' },
