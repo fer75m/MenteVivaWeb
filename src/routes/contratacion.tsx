@@ -48,6 +48,9 @@ function ContractPage() {
         if (draft.billing === 'annual' || draft.billing === 'monthly') setBilling(draft.billing);
       }
     } catch { /* Ignore an invalid local draft and start clean. */ }
+    // A fresh selection from the landing page takes priority over an older local draft.
+    if (plans.some(p => p.name === incomingPlan)) { setSelectedPlan(incomingPlan!); setStep(1); }
+    if (incomingBilling === 'annual' || incomingBilling === 'monthly') setBilling(incomingBilling);
     setReady(true);
   }, []);
 
